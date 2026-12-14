@@ -56,3 +56,6 @@ Terms as used in this codebase. Code names follow these.
 | Level (drill difficulty) | How hard an interval is to hear, 1 easiest to 4. 1: octave, fifth, fourth, major and minor third. 2: major and minor second and sixth. 3: tritone, major and minor seventh, unison. 4: every quarter-tone interval. |
 | Lesson | One guided exercise in the Course: a sequence of oud neck steps adapted to the active tuning, with a guitarist's tip and completion stored locally. |
 | Audio transcription | Converting a recorded audio clip (MP3, WAV, OGG, FLAC) into 24-TET note events via Spotify Basic Pitch (`nmp.onnx`), then arranging them into oud tab and neck playback. |
+| Scale catalog | Unified catalog (`scale_catalog.py`) combining the 8 Arabic maqamat (`MAQAMAT`) with common 12-TET Western modes and pentatonics, filterable by `all`, `maqam`, or `western`. |
+| Western scale | A 12-TET mode or pentatonic scale (Dorian, Mixolydian, Lydian, Harmonic Minor, Major/Minor Pentatonic, plus Western aliases of Ajam, Nahawand, Kurd, and Hijaz) matched only on even roots. |
+| Scale match | A ranked candidate `(scale, root)` returned by `identify_scales` with `confidence` (1–99), `matched_pcs`, `outside_pcs`, `missing_pcs`, and playable neck locations. |

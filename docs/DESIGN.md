@@ -15,8 +15,10 @@ Note names switch between C D E and Do Re Mi.
 Each phase is usable alone and is reused by the next.
 
 1. **Neck and maqam.** Interactive oud neck, quarter tones, 8 maqamat (Rast,
-   Bayati, Hijaz, Nahawand, Kurd, Saba, Ajam, Sikah) in any root, with playback.
-   Short "why" notes beside each tool.
+   Bayati, Hijaz, Nahawand, Kurd, Saba, Ajam, Sikah) in any root, with playback,
+   plus an **Identify** mode that matches notes clicked on the neck or played live
+   into the microphone against maqamat and common Western scales. Short "why"
+   notes beside each tool.
 2. **Chords.** Enter a guitar chord by name or by clicking its shape on a guitar
    neck (tuning presets, per-string custom tuning, capo). Output: all chord
    tones on the oud neck, plus suggested playable 2 to 4 note voicings.
