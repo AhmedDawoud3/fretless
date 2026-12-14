@@ -64,10 +64,23 @@ MAQAMAT: dict[str, Maqam] = {
 }  # fmt: skip
 
 
+def intervals_pitch_classes(intervals: tuple[int, ...], root_pc: int) -> tuple[int, ...]:
+    """The pitch classes of an interval pattern, starting at `root_pc`."""
+    steps = (0, *accumulate(intervals[:-1]))
+    return tuple((root_pc + s) % STEPS_PER_OCTAVE for s in steps)
+
+
+def intervals_ascending_octave(
+    intervals: tuple[int, ...], root_pc: int, lowest_pitch: int
+) -> tuple[int, ...]:
+    """Pitches from the lowest root at or above `lowest_pitch` up to its octave."""
+    start = lowest_pitch + (root_pc - lowest_pitch) % STEPS_PER_OCTAVE
+    return (start, *(start + s for s in accumulate(intervals)))
+
+
 def scale_pitch_classes(maqam: Maqam, root_pc: int) -> tuple[int, ...]:
     """The 7 pitch classes of the scale, starting at the root."""
-    steps = (0, *accumulate(maqam.intervals[:-1]))
-    return tuple((root_pc + s) % STEPS_PER_OCTAVE for s in steps)
+    return intervals_pitch_classes(maqam.intervals, root_pc)
 
 
 def spell_scale(maqam: Maqam, root_pc: int) -> tuple[tuple[Letter, int], ...]:
@@ -82,5 +95,4 @@ def spell_scale(maqam: Maqam, root_pc: int) -> tuple[tuple[Letter, int], ...]:
 
 def ascending_octave(maqam: Maqam, root_pc: int, lowest_pitch: int) -> tuple[int, ...]:
     """8 pitches: the lowest root at or above `lowest_pitch`, up the scale to the octave."""
-    start = lowest_pitch + (root_pc - lowest_pitch) % STEPS_PER_OCTAVE
-    return (start, *(start + s for s in accumulate(maqam.intervals)))
+    return intervals_ascending_octave(maqam.intervals, root_pc, lowest_pitch)
