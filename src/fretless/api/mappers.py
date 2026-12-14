@@ -60,14 +60,14 @@ def neck_out(tuning: Tuning) -> NeckOut:
     )
 
 
-def _degrees_out(classes: tuple[int, ...], spelling: Spelling) -> list[DegreeOut]:
+def degrees_out(classes: tuple[int, ...], spelling: Spelling) -> list[DegreeOut]:
     return [
         DegreeOut(degree=i + 1, pitch_class=pc, letter=letter, alter=alter)
         for i, (pc, (letter, alter)) in enumerate(zip(classes, spelling, strict=True))
     ]
 
 
-def _scale_locations_out(
+def scale_locations_out(
     tuning: Tuning, classes: tuple[int, ...], spelling: Spelling
 ) -> list[ScaleLocationOut]:
     degree_of = {pc: i for i, pc in enumerate(classes)}
@@ -87,18 +87,20 @@ def _scale_locations_out(
     return out
 
 
-def _playback_out(maqam: Maqam, root: int, tuning: Tuning, spelling: Spelling) -> list[PlaybackOut]:
-    pitches = ascending_octave(maqam, root, min(tuning.courses))
-    return playback_out(tuning, pitches, [spelling[i % 7] for i in range(len(pitches))])
+def scale_playback_out(
+    tuning: Tuning, pitches: tuple[int, ...], spelling: Spelling
+) -> list[PlaybackOut]:
+    return playback_out(tuning, pitches, [spelling[i % len(spelling)] for i in range(len(pitches))])
 
 
 def scale_out(maqam: Maqam, root: int, tuning: Tuning) -> ScaleOut:
     classes = scale_pitch_classes(maqam, root)
     spelling = spell_scale(maqam, root)
+    pitches = ascending_octave(maqam, root, min(tuning.courses))
     return ScaleOut(
         maqam=maqam_out(maqam),
         root=root,
-        degrees=_degrees_out(classes, spelling),
-        locations=_scale_locations_out(tuning, classes, spelling),
-        playback=_playback_out(maqam, root, tuning, spelling),
+        degrees=degrees_out(classes, spelling),
+        locations=scale_locations_out(tuning, classes, spelling),
+        playback=scale_playback_out(tuning, pitches, spelling),
     )

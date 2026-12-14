@@ -35,6 +35,11 @@ export type ImportPdfBody = components["schemas"]["ImportPdfIn"];
 export type ImportedTab = components["schemas"]["ImportTabOut"];
 export type ImportedTrack = components["schemas"]["ImportedTrackOut"];
 export type TransposeBody = components["schemas"]["TransposeIn"];
+export type IdentifyScaleBody = components["schemas"]["IdentifyScaleIn"];
+export type IdentifiedScales = components["schemas"]["IdentifyScaleOut"];
+export type ScaleMatch = components["schemas"]["ScaleMatchOut"];
+export type PitchClassNote = components["schemas"]["PitchClassOut"];
+export type ScaleCategoryFilter = IdentifyScaleBody["category"];
 
 async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = init ? await fetch(path, init) : await fetch(path);
@@ -82,12 +87,16 @@ export function fetchGuitarTunings(): Promise<GuitarTuning[]> {
   return getJson<GuitarTuning[]>("/api/guitar/tunings");
 }
 
-export function identifyShape(body: IdentifyBody): Promise<Identified> {
-  return getJson<Identified>("/api/guitar/identify", {
+function postJsonOk<TBody, TOut>(path: string, body: TBody): Promise<TOut> {
+  return getJson<TOut>(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+}
+
+export function identifyShape(body: IdentifyBody): Promise<Identified> {
+  return postJsonOk<IdentifyBody, Identified>("/api/guitar/identify", body);
 }
 
 async function postJson<T, R>(
@@ -159,4 +168,8 @@ export function importTabUrl(body: ImportUrlBody): Promise<ImportReply> {
 
 export function importTabPdf(body: ImportPdfBody): Promise<ImportReply> {
   return postImport("/api/tab/import-pdf", body);
+}
+
+export function identifyScales(body: IdentifyScaleBody): Promise<IdentifiedScales> {
+  return postJsonOk<IdentifyScaleBody, IdentifiedScales>("/api/scales/identify", body);
 }

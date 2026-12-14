@@ -11,6 +11,8 @@ import {
   fetchQualities,
   fetchScale,
   fetchTunings,
+  type IdentifyScaleBody,
+  identifyScales,
   identifyShape,
   type TranscribeBody,
   transcribeAudio,
@@ -141,4 +143,21 @@ test("transcribeAudio posts audio as JSON and handles 200 and 422", async () => 
 
   stubFetch({ ok: false, status: 422 });
   expect(await transcribeAudio(transcribeBody)).toEqual({ rejected: true });
+});
+
+test("identifyScales posts pitches as JSON and returns matched scales", async () => {
+  const answer = { input_notes: [], matches: [] };
+  const fetchMock = stubFetch({ ok: true, json: async () => answer });
+  const body: IdentifyScaleBody = {
+    pitches: [96, 100, 104],
+    tuning: "cc",
+    category: "all",
+    ordered: false,
+    limit: 8,
+  };
+  expect(await identifyScales(body)).toEqual(answer);
+  const [url, init] = fetchMock.mock.calls[0] ?? [];
+  expect(url).toBe("/api/scales/identify");
+  expect(init).toMatchObject({ method: "POST", body: JSON.stringify(body) });
+  expect(new Headers(init.headers).get("Content-Type")).toBe("application/json");
 });

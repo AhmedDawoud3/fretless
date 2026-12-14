@@ -276,6 +276,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/scales/identify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Identify Scale Route */
+        post: operations["identify_scale_route_api_scales_identify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -525,6 +542,39 @@ export interface components {
             /** Matches */
             matches: components["schemas"]["MatchOut"][];
         };
+        /** IdentifyScaleIn */
+        IdentifyScaleIn: {
+            /** Pitches */
+            pitches: number[];
+            /**
+             * Tuning
+             * @default cc
+             */
+            tuning: string;
+            /**
+             * Category
+             * @default all
+             * @enum {string}
+             */
+            category: "all" | "maqam" | "western";
+            /**
+             * Ordered
+             * @default false
+             */
+            ordered: boolean;
+            /**
+             * Limit
+             * @default 8
+             */
+            limit: number;
+        };
+        /** IdentifyScaleOut */
+        IdentifyScaleOut: {
+            /** Input Notes */
+            input_notes: components["schemas"]["PitchClassOut"][];
+            /** Matches */
+            matches: components["schemas"]["ScaleMatchOut"][];
+        };
         /** ImportPdfIn */
         ImportPdfIn: {
             /** Pdf Base64 */
@@ -705,6 +755,18 @@ export interface components {
             /** Octave */
             octave: number;
         };
+        /** PitchClassOut */
+        PitchClassOut: {
+            /** Pitch Class */
+            pitch_class: number;
+            /**
+             * Letter
+             * @enum {string}
+             */
+            letter: "C" | "D" | "E" | "F" | "G" | "A" | "B";
+            /** Alter */
+            alter: number;
+        };
         /** PlacedColumnOut */
         PlacedColumnOut: {
             /** Index */
@@ -811,6 +873,43 @@ export interface components {
             name: components["schemas"]["NoteNameOut"];
             /** Degree */
             degree: number;
+        };
+        /** ScaleMatchOut */
+        ScaleMatchOut: {
+            /** Scale Id */
+            scale_id: string;
+            /** Name */
+            name: string;
+            /** Arabic Name */
+            arabic_name: string;
+            /** Western Alias */
+            western_alias: string | null;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "maqam" | "western";
+            /** Maqam Id */
+            maqam_id: string | null;
+            /** Root */
+            root: number;
+            root_name: components["schemas"]["PitchClassOut"];
+            /** Confidence */
+            confidence: number;
+            /** Description */
+            description: string;
+            /** Matched Notes */
+            matched_notes: components["schemas"]["PitchClassOut"][];
+            /** Outside Notes */
+            outside_notes: components["schemas"]["PitchClassOut"][];
+            /** Missing Notes */
+            missing_notes: components["schemas"]["PitchClassOut"][];
+            /** Degrees */
+            degrees: components["schemas"]["DegreeOut"][];
+            /** Locations */
+            locations: components["schemas"]["ScaleLocationOut"][];
+            /** Playback */
+            playback: components["schemas"]["PlaybackOut"][];
         };
         /** ScaleOut */
         ScaleOut: {
@@ -1370,6 +1469,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ConvertOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    identify_scale_route_api_scales_identify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdentifyScaleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdentifyScaleOut"];
                 };
             };
             /** @description Validation Error */
