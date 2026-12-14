@@ -150,6 +150,11 @@
   stroke: #ffffff;
   filter: drop-shadow(0 0 6px rgb(56 217 192 / 0.7));
 }
+.marker-outside circle {
+  fill: #f25f8b;
+  stroke: #ffe2ec;
+  stroke-dasharray: 3 2;
+}
 .marker-hover circle {
   fill: rgb(56 217 192 / 0.26);
   stroke: #38d9c0;
@@ -190,11 +195,19 @@
   fill: #38d9c0;
   stroke: #fff;
 }
+.marker-compact.marker-outside rect {
+  fill: #f25f8b;
+  stroke: #ffe2ec;
+  stroke-dasharray: 3 2;
+}
 .marker-compact text {
   fill: #0b0d12;
   font-size: 11px;
 }
 .marker-compact.marker-root text {
+  fill: #fff;
+}
+.marker-compact.marker-outside text {
   fill: #fff;
 }
 .markers {

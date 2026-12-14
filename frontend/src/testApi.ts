@@ -3,14 +3,18 @@ import type {
   ChordResult,
   GuitarTuning,
   Identified,
+  IdentifiedScales,
+  IdentifyScaleBody,
   Interval,
   Lesson,
   Maqam,
   NeckLocation,
   NeckOut,
   NoteName,
+  PitchClassNote,
   Quality,
   Scale,
+  ScaleMatch,
 } from "./api/client";
 import { CONVERTED, noTab } from "./tab/convertedFixture";
 
@@ -325,8 +329,73 @@ function respondTab(url: string, init: RequestInit | undefined): unknown {
   return text.includes("|") ? CONVERTED : noTab(text);
 }
 
+function pitchClassNote(pc: number): PitchClassNote {
+  const n = nameAt(pc);
+  return { pitch_class: ((pc % 24) + 24) % 24, letter: n.letter, alter: n.alter };
+}
+
+function buildStubMatch(
+  maqam: Maqam,
+  root: number,
+  inputPcs: number[],
+  overrides: Partial<ScaleMatch> = {},
+): ScaleMatch {
+  const scale = scaleFor(maqam, root);
+  const scalePcs = scale.degrees.map((d) => d.pitch_class);
+  const matched = scalePcs.filter((pc) => inputPcs.includes(pc));
+  const outside = inputPcs.filter((pc) => !scalePcs.includes(pc));
+  const missing = scalePcs.filter((pc) => !inputPcs.includes(pc));
+  return {
+    scale_id: maqam.id,
+    name: maqam.name,
+    arabic_name: maqam.arabic_name,
+    western_alias: null,
+    category: "maqam",
+    maqam_id: maqam.id,
+    root,
+    root_name: pitchClassNote(root),
+    confidence: 95,
+    description: maqam.description,
+    matched_notes: matched.map(pitchClassNote),
+    outside_notes: outside.map(pitchClassNote),
+    missing_notes: missing.map(pitchClassNote),
+    degrees: scale.degrees,
+    locations: scale.locations,
+    playback: scale.playback,
+    ...overrides,
+  };
+}
+
+function respondIdentify(url: string, init?: RequestInit): IdentifiedScales | undefined {
+  if (url !== "/api/scales/identify") return undefined;
+  const body = JSON.parse(String(init?.body ?? "{}")) as IdentifyScaleBody;
+  const inputPcs = Array.from(new Set(body.pitches.map((p) => p % 24)));
+  const dorianDef: Maqam = {
+    id: "dorian",
+    name: "Dorian",
+    arabic_name: "",
+    intervals: [4, 2, 4, 4, 4, 2, 4],
+    default_root: 4,
+    description: "Dorian mode.",
+  };
+  const matches: ScaleMatch[] = [];
+  if (body.category !== "western") {
+    matches.push(buildStubMatch(rast, 0, inputPcs));
+  }
+  if (body.category !== "maqam") {
+    matches.push(
+      buildStubMatch(dorianDef, 4, inputPcs, {
+        category: "western",
+        maqam_id: null,
+        confidence: body.category === "western" ? 94 : 80,
+      }),
+    );
+  }
+  return { input_notes: inputPcs.map(pitchClassNote), matches };
+}
+
 function respond(url: string, init?: RequestInit): unknown {
-  const known = respondChords(url, init) ?? respondTab(url, init);
+  const known = respondChords(url, init) ?? respondTab(url, init) ?? respondIdentify(url, init);
   return known !== undefined ? known : respondMaqam(url);
 }
 

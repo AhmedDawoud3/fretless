@@ -1,0 +1,132 @@
+.maqam-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.identify-controls {
+  margin-top: 10px;
+  justify-content: space-between;
+}
+
+.identify-mic-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.identify-mic-alert {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--coral);
+  background: var(--panel);
+}
+
+.identify-notes-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0 4px;
+  min-height: 36px;
+}
+
+.identify-note-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.identify-note-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-color: var(--cyan);
+  background: rgba(56, 217, 192, 0.14);
+  font-size: 0.9rem;
+}
+
+.identify-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.identify-matches {
+  margin-top: 14px;
+}
+
+.identify-match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+
+.identify-match-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.identify-match-card.is-previewed {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+.identify-match-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.identify-match-toggle[aria-pressed="true"] {
+  background: transparent;
+  color: var(--text);
+  border-color: transparent;
+  font-weight: inherit;
+}
+
+.identify-match-toggle:hover:not(:disabled) {
+  background: transparent;
+}
+
+.identify-match-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.identify-match-confidence {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.identify-match-alias,
+.identify-match-fit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.identify-match-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

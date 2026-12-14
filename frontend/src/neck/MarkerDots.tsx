@@ -6,7 +6,7 @@ export type Marker = {
   course: number;
   position: number;
   label?: string;
-  tone?: "normal" | "root" | "active";
+  tone?: "normal" | "root" | "active" | "outside";
   /** For crowded overlays: the label is drawn on the dot itself, in small type. */
   compact?: boolean;
 };

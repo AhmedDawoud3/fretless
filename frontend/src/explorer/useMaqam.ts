@@ -41,6 +41,10 @@ export function useMaqam(initial: MaqamChoice, tuningId: string | null) {
       setRootChoice(null);
     },
     chooseRoot: setRootChoice,
+    select: (next: string, root: number) => {
+      setMaqamId(next);
+      setRootChoice(root);
+    },
   };
 }
 
